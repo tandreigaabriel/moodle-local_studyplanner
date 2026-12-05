@@ -53,8 +53,13 @@ class preferences_form extends \moodleform {
 
         foreach ($this->weekdays() as $dow => $label) {
             $group = [
-                $mform->createElement('text', 'minutes_' . $dow, '', ['size' => 4]),
-                $mform->createElement('select', 'start_' . $dow, '', $hours),
+                $mform->createElement('text', 'minutes_' . $dow, '', [
+                    'size' => 4,
+                    'aria-label' => $label . ': ' . get_string('availableminutes', 'local_studyplanner'),
+                ]),
+                $mform->createElement('select', 'start_' . $dow, '', $hours, [
+                    'aria-label' => $label . ': ' . get_string('from', 'local_studyplanner'),
+                ]),
             ];
             $mform->setType('minutes_' . $dow, PARAM_INT);
             $mform->setDefault('minutes_' . $dow, 0);

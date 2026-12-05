@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.2 (2026-12-05)
+
+- Accessibility: every availability and estimate field has an accessible name; the calendar feed address has a visible label.
+
 ## 1.0.1 (2026-11-25)
 
 - Copyright holder: TAG Digital Solutions Ltd (trading as TAG Web Design & Development); author Andrei Toma. No functional change.
