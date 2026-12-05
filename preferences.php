@@ -87,8 +87,10 @@ $feedurl = new moodle_url('/local/studyplanner/calendar.php', [
 
 echo $OUTPUT->heading(get_string('calendarfeed', 'local_studyplanner'), 3);
 echo html_writer::tag('p', get_string('calendarfeedintro', 'local_studyplanner'));
+echo html_writer::label(get_string('calendarfeedaddress', 'local_studyplanner'), 'local_studyplanner_feedurl');
 echo html_writer::empty_tag('input', [
     'type' => 'text',
+    'id' => 'local_studyplanner_feedurl',
     'readonly' => 'readonly',
     'class' => 'form-control',
     'value' => $feedurl->out(false),

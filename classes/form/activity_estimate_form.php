@@ -54,15 +54,20 @@ class activity_estimate_form extends \moodleform {
         ];
 
         foreach ($cms as $cm) {
+            $label = $cm->name . ' (' . $cm->modname . ')';
             $group = [
-                $mform->createElement('text', 'estimate_' . $cm->cmid, '', ['size' => 5]),
-                $mform->createElement('select', 'importance_' . $cm->cmid, '', $importanceoptions),
+                $mform->createElement('text', 'estimate_' . $cm->cmid, '', [
+                    'size' => 5,
+                    'aria-label' => $label . ': ' . get_string('estimatedminutes', 'local_studyplanner'),
+                ]),
+                $mform->createElement('select', 'importance_' . $cm->cmid, '', $importanceoptions, [
+                    'aria-label' => $label . ': ' . get_string('importance', 'local_studyplanner'),
+                ]),
             ];
             $mform->setType('estimate_' . $cm->cmid, PARAM_INT);
             $mform->setDefault('estimate_' . $cm->cmid, $cm->currentestimate);
             $mform->setDefault('importance_' . $cm->cmid, $cm->currentimportance);
 
-            $label = $cm->name . ' (' . $cm->modname . ')';
             $mform->addGroup($group, 'group_' . $cm->cmid, $label, [' '], false);
         }
 
