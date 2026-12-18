@@ -43,8 +43,8 @@ share them (a feature reserved for a future release).
 
 ## Requirements
 
-- Moodle 4.5 or later
-- PHP 8.1 or later
+- Moodle 4.5–5.3
+- PHP 8.2 or later; PHP 8.3 or later for Moodle 5.2 and 5.3
 
 ## Installation
 
@@ -57,7 +57,7 @@ share them (a feature reserved for a future release).
 
 ### Option B — Manual installation
 
-1. Copy this plugin's contents into `<moodle>/local/studyplanner`.
+1. Copy this plugin's contents into `<moodle>/local/studyplanner` (Moodle 4.5) or `<moodle>/public/local/studyplanner`.
 2. Go to Site administration → Notifications.
 3. Click "Upgrade Moodle database now".
 
