@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.3 (2026-12-18)
+
+- Declare support for Moodle 5.2 and 5.3 and test Moodle 4.5, 5.2 and 5.3 in CI.
+- Use compatible badge styles across Bootstrap versions.
+
 ## 1.0.2 (2026-12-05)
 
 - Accessibility: every availability and estimate field has an accessible name; the calendar feed address has a visible label.

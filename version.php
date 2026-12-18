@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_studyplanner';
-$plugin->version = 2026120500;
+$plugin->version = 2026121800;
 $plugin->requires = 2024100701; // Moodle 4.5.
 $plugin->maturity = MATURITY_BETA;
-$plugin->supported = [405, 405];
-$plugin->release = 'v1.0.2';
+$plugin->supported = [405, 503];
+$plugin->release = 'v1.0.3';

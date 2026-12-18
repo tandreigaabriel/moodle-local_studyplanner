@@ -8,7 +8,7 @@ jobs:
 
     services:
       mariadb:
-        image: mariadb:10.6
+        image: ${{ matrix.mariadb-image }}
         env:
           MYSQL_ROOT_PASSWORD: ''
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
@@ -17,7 +17,7 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping"
+          --health-cmd="mariadb-admin ping"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 3
@@ -29,6 +29,15 @@ jobs:
           - php: '8.2'
             moodle-branch: 'MOODLE_405_STABLE'
             database: mariadb
+            mariadb-image: 'mariadb:10.6'
+          - php: '8.3'
+            moodle-branch: 'MOODLE_502_STABLE'
+            database: mariadb
+            mariadb-image: 'mariadb:10.11'
+          - php: '8.3'
+            moodle-branch: 'MOODLE_503_STABLE'
+            database: mariadb
+            mariadb-image: 'mariadb:11.4'
 
     steps:
       - name: Checkout plugin
@@ -54,7 +63,7 @@ jobs:
 
       - name: Install moodle-plugin-ci
         run: |
-          composer create-project -n moodlehq/moodle-plugin-ci ci ^4
+          composer create-project -n moodlehq/moodle-plugin-ci ci ^4.5
           echo "$(pwd)/ci/bin" >> $GITHUB_PATH
           echo "$(pwd)/ci/vendor/bin" >> $GITHUB_PATH
 
@@ -71,10 +80,10 @@ jobs:
         run: moodle-plugin-ci validate
 
       - name: Mustache
-        run: moodle-plugin-ci mustache
+        run: moodle-plugin-ci mustache ${{ matrix.moodle-branch == 'MOODLE_405_STABLE' && 'moodle/local/studyplanner' || 'moodle/public/local/studyplanner' }}
 
       - name: Grunt
-        run: moodle-plugin-ci grunt
+        run: moodle-plugin-ci grunt ${{ matrix.moodle-branch == 'MOODLE_405_STABLE' && 'moodle/local/studyplanner' || 'moodle/public/local/studyplanner' }}
 
       - name: PHP Lint
         run: moodle-plugin-ci phplint
@@ -87,3 +96,6 @@ jobs:
 
       - name: PHPUnit
         run: moodle-plugin-ci phpunit
+
+      - name: Behat (non-JavaScript)
+        run: moodle-plugin-ci behat --tags='@local_studyplanner&&~@javascript'
